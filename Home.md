@@ -52,7 +52,7 @@ hck-ci ALL=(ALL) NOPASSWD:ALL
 ```
 
 ### Images installation
-See [ImageInstallation.md](ImageInstallation.md) for more details
+See [ImageInstallation](Image-Installation) for more details
 
 ### Result uploading
 AutoHCK supports uploading the results of the tests, (logs, test results and the hckx\hlkx package file), using the supported uploaders by configuring the array field "result_uploader" in the `config.json` file to the desired uploaders for AutoHCK to use, for example, to use dropbox:
