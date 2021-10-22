@@ -65,9 +65,11 @@ AutoHCK supports uploading the results of the tests, (logs, test results and the
 #### Supported result uploaders
 ##### 1. Dropbox
 To use dropbox result uploading capabilities you will need to create an auth2 token
-1. go to https://www.dropbox.com/developers/apps and click on 'Create app'
+1. go to https://www.dropbox.com/developers/apps and click on 'Create app'.
 2. select 'Dropbox API', 'Full Dropbox' access type and give it a unique name.
-3. click on 'Generated access token' and use it as an environment variable with `export AUTOHCK_DROPBOX_TOKEN=<TOKEN>`
+3. copy the Client ID and Client Secret and use them as environment variables with `export AUTOHCK_DROPBOX_CLIENT_ID=<id>` and `export AUTOHCK_DROPBOX_CLIENT_SECRET=<secret>`.
+4. run `ruby ./bin/auto_hck config`, navigate to URL and give access rights to proper Dropbox account.
+
 ##### 2. (Other result uploaders are in working progress)
 
 ### Github integration
