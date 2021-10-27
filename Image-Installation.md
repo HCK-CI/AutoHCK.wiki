@@ -13,8 +13,37 @@ Images should be copied to the images directory as configured in the `config.jso
 
 1. Create a directory for all ISO image storing.
 2. Write this path into the `config.json` file (see AutoHCK configuration section).
-3. Download ISO which is needed for a specific platform installation and copies it into the created directory.
+3. Download ISO which is needed for a specific platform installation and copy it into the created directory.
 4. Add information about this iso into `lib/engines/hckinstall/iso.json` (see AutoHCK configuration section).
+
+### Windows ISO preparation for installation in UEFI mode
+
+In case when UEFI firmware, not BIOS is booted, the Windows installer always asks to press any key to boot from CD/DVD. AutoHCK can't do this in the proper way. 
+
+So you should patch ISO and replace UEFI boot loader code. By default, ISO uses the EFI boot code from efisys.bin. There is also an efisys_noprompt.bin boot code that skips the prompt step.
+
+Please use the following commands to create a new ISO:
+
+```
+mount original.iso /mnt
+mkisofs \
+    -iso-level 4 \
+    -l \
+    -R \
+    -udf \
+    -D \
+    -b "boot/etfsboot.com" \
+    -no-emul-boot \
+    -boot-load-size 8 \
+    -hide boot.catalog \
+    -eltorito-alt-boot \
+    -allow-limited-size \
+    -no-emul-boot \
+    -e "efi/boot/bootx64.efi" \
+    -b "efi/microsoft/boot/efisys_noprompt.bin" \
+    -o new.iso \
+    /mnt
+```
 
 ### AutoHCK configuration
 
