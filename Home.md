@@ -120,7 +120,7 @@ Usage: auto_hck.rb install [install options]
 
 ### Manual mode
 
-In manual mode, AutoHCK configures the network and runs studio and client with proper configuration for the specific device. If the path to the location of the driver is specified, then AutoHCK will install this driver. When all machines have been started, AutoHCK will wait for user interaction before shutdown the machines. Please type 'stop' when you no need this setup anymore.
+In manual mode, AutoHCK generates bash script files for each VM with all preparation steps. You can edit these files, update the QEMU command line, and then run it.
 
 ### Examples
 ```
