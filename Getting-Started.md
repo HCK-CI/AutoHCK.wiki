@@ -66,7 +66,7 @@ AutoHCK supports uploading the results of the tests, (logs, test results and the
 
 ```
     "studio_username": "Administrator",
-    "studio_password": "Qum5net.",
+    "studio_password": "your_password",
  -> "result_uploaders": [ "dropbox" ]
 }
 ```
