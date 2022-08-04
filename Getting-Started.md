@@ -47,15 +47,6 @@ To run tests with applied filters automatically, get a copy of `UpdateFilters.sq
 
 To run HLK tests with the latest Microsoft compatibility playlist clone [HLK Playlists](https://github.com/HCK-CI/hlkplaylists) inside AutoHCK and rename the directory to playlists, once it's there AutoHCK will look for the right XML playlist file and apply it to the tests.
 
-## Sudoer with no password
-
-To run AutoHCK correctly the running user should have permission to run sudo commands without prompting his password, do this by adding the following line to sudoers file /etc/sudoers
-__This might be dangerous to your computer security, do this at your own risk__
-
-```
-hck-ci ALL=(ALL) NOPASSWD:ALL
-```
-
 ## Images installation
 
 See [ImageInstallation](Image-Installation) for more details
