@@ -10,7 +10,7 @@ See [Getting Started](Getting-Started) for more details
 
 ## Usage
 
-Once everything is installed and configured, run `./bin/auto_hck` with these parameters:
+Once everything is installed and configured, run `./bin/auto_hck` as root with these parameters:
 
 ```
 Usage: auto_hck.rb [common options] <command> [command options]
