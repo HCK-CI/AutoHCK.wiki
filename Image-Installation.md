@@ -99,8 +99,8 @@ In case when studio image exists, it will be reused. To recreate studio image us
 
 ### Examples
 ```
-ruby ./bin/auto_hck install -p Win10_2004x86
-ruby ./bin/auto_hck install -p Win2019x64 --force
+bin/ns bin/auto_hck install -p Win10_2004x86
+bin/ns bin/auto_hck install -p Win2019x64 --force
 ```
 
 ## Related information
