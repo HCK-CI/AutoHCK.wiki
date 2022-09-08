@@ -44,7 +44,7 @@ These are the main tools this change uses.
 
 ### `ip`
 
-`ip` is a generic network management command. Before this change, some specific tools, namely `brctl` and `ifconfig` were used to manage different network constructs, but they are now managed by `ip` since `ip` is necessary to create tap devices anyway.
+`ip` is a generic network management command. Before this change, some specific tools, namely `brctl` and `ifconfig` were used to manage different network constructs, but they are now managed by `ip` since `ip` is necessary to configure routes anyway.
 
 ## Diagram
 
