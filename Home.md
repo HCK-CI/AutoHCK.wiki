@@ -10,7 +10,7 @@ See [Getting Started](Getting-Started) for more details
 
 ## Usage
 
-Once everything is installed and configured, run `./bin/auto_hck` as root with these parameters:
+Once everything is installed and configured, run `./bin/auto_hck` with these parameters:
 
 ```
 Usage: auto_hck.rb [common options] <command> [command options]
@@ -35,6 +35,8 @@ Usage: auto_hck.rb install [install options]
     -h, --help                       Show this message
 ```
 
+Use `bin/ns` to run commands in a network namespace configured for VMs. PhysHCK, which uses physical machines instead, should be executed _without_ `bin/ns` so that it can access to external machines.
+
 ### Manual mode
 
 In manual mode, AutoHCK generates bash script files for each VM with all preparation steps. You can edit these files, update the QEMU command line, and then run it.
@@ -42,13 +44,13 @@ In manual mode, AutoHCK generates bash script files for each VM with all prepara
 ### Examples
 
 ```
-ruby ./bin/auto_hck test --drivers Balloon --platform Win10x86 --driver-path /home/hck-ci/balloon/win10/x86
-ruby ./bin/auto_hck test --drivers NetKVM --platform Win10x64 --driver-path /home/hck-ci/workspace --diff /path/to/diff.txt
-ruby ./bin/auto_hck test --drivers viostor --platform Win10x64 --driver-path /home/hck-ci/viostor --diff /path/to/diff.txt -c ec3da560827922e5a82486cf19cd9c27e95455a9
-ruby ./bin/auto_hck test --svvp --platform Win10x64 --driver-path /home/hck-ci/virtio-drv
-ruby ./bin/auto_hck test -d NetKVM -p Win10x64 --driver-path /home/hck-ci/virtio-drv --manual
-ruby ./bin/auto_hck test -d NetKVM -p Win10x64 --manual
-ruby ./bin/auto_hck install -p Win2019x64 --force
+bin/ns bin/auto_hck test --drivers Balloon --platform Win10x86 --driver-path /home/hck-ci/balloon/win10/x86
+bin/ns bin/auto_hck test --drivers NetKVM --platform Win10x64 --driver-path /home/hck-ci/workspace --diff /path/to/diff.txt
+bin/ns bin/auto_hck test --drivers viostor --platform Win10x64 --driver-path /home/hck-ci/viostor --diff /path/to/diff.txt -c ec3da560827922e5a82486cf19cd9c27e95455a9
+bin/ns bin/auto_hck test --svvp --platform Win10x64 --driver-path /home/hck-ci/virtio-drv
+bin/ns bin/auto_hck test -d NetKVM -p Win10x64 --driver-path /home/hck-ci/virtio-drv --manual
+bin/ns bin/auto_hck test -d NetKVM -p Win10x64 --manual
+bin/ns bin/auto_hck install -p Win2019x64 --force
 ```
 
 ### Workspace
