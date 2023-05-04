@@ -55,7 +55,7 @@ Configure AutoHCK to have all information for building VM images. Edit the next 
    - **windows_image_names** - contains image name from `install.wim` file in ISO. To get a list of available images use the next commands:
       * `dism /get-wiminfo /wimfile:D:\source\install.wim` on Windows.
       * `wiminfo /mnt/source/install.wim` on Linux (wimlib is required).
-   - **product_key** - contains a valid key for the corresponding Windows image. Generic keys from MSDN can be used [KMS Client Setup Keys](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/jj612867(v=ws.11)).
+   - **product_key** - contains a valid key for the corresponding Windows image. Generic keys from MSDN can be used [KMS Client Activation Keys](https://learn.microsoft.com/en-us/windows-server/get-started/kms-client-activation-keys).
 
 2. `lib/engines/hckinstall/hckinstall.json` - contains the specific configuration for the install engine. The following fields should be configured:
    - **hck_setup_scripts_path** - path to HLK-Setup-Scripts repository.
