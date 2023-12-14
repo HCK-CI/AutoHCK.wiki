@@ -24,6 +24,7 @@ So you should patch ISO and replace UEFI boot loader code. By default, ISO uses 
 
 Please use the following commands to create a new ISO:
 
+using mkisofs:
 ```
 mount original.iso /mnt
 mkisofs \
@@ -43,6 +44,29 @@ mkisofs \
     -b "efi/microsoft/boot/efisys_noprompt.bin" \
     -o new.iso \
     /mnt
+```
+
+using xorriso:
+```
+mount original.iso /mnt
+xorriso -as mkisofs \
+    -iso-level 4 \
+    -J -l -D -N \
+    -joliet-long \
+    -relaxed-filenames \
+    -V "WINDOWS" \
+    -b "boot/etfsboot.com" \
+    -no-emul-boot \
+    -boot-load-size 8 \
+    -hide boot.catalog \
+    -eltorito-alt-boot \
+    -no-emul-boot \
+    -e "efi/boot/bootx64.efi" \
+    -b "efi/microsoft/boot/efisys_noprompt.bin" \
+    -o new.iso \
+    /mnt
+
+umount /mnt
 ```
 
 ### AutoHCK configuration
