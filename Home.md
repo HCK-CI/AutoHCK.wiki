@@ -44,9 +44,9 @@ Usage: auto_hck.rb install [install options]
 
 Use `bin/ns` to run commands in a network namespace configured for VMs. PhysHCK, which uses physical machines instead, should be executed _without_ `bin/ns` so that it can access to external machines.
 
-### Manual mode
+### Dump mode
 
-In manual mode, AutoHCK generates bash script files for each VM with all preparation steps. You can edit these files, update the QEMU command line, and then run it.
+In dump mode, AutoHCK generates bash script files for each VM with all preparation steps. You can edit these files, update the QEMU command line, and then run it.
 
 ### Examples
 
