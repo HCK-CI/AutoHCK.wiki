@@ -22,8 +22,12 @@ Once everything is installed and configured, run `./bin/auto_hck` with these par
 ```
 Usage: auto_hck.rb [common options] <command> [command options]
 
-        --debug                      Printing debug information
+        --verbose                    Enable verbose logging
+        --config <override.json>     Path to custom override.json file
+        --client_world_net           Attach world bridge to clients VM
+        --id <id>                    Set ID for AutoHCK run
     -v, --version                    Display version information and exit
+        --share-on-host-path <path>  For using Transfer Network specify the directory to share on host machine
     -h, --help                       Show this message
 Usage: auto_hck.rb test [test options]
 
@@ -33,12 +37,34 @@ Usage: auto_hck.rb test [test options]
     -c, --commit <commit_hash>       Commit hash for CI status update
         --diff <diff_file>           Path to text file containing a list of changed source files
         --svvp                       Run SVVP tests for specified platform instead of driver tests
-        --manual                     Run and prepare the machine for tests, but do not run the tests themselves
+        --dump                       Create machines snapshots and generate scripts for run it manualy
+        --gthb_context_prefix <gthb_context_prefix>
+                                     Add custom prefix for GitHub CI results context
+        --gthb_context_suffix <gthb_context_suffix>
+                                     Add custom suffix for GitHub CI results context
+        --playlist <playlist>        Use custom Microsoft XML playlist
+        --select-test-names <select_test_names>
+                                     Use custom user text playlist
+        --reject-test-names <reject_test_names>
+                                     Use custom CI text ignore list
+        --triggers <triggers_file>   Path to text file containing triggers
+        --reject-report-sections <reject_report_sections>
+                                     List of section to reject from HTML results
+                                     (use "--reject-report-sections=help" to list sections)
+        --boot-device <boot_device>  VM boot device
+        --allow-test-duplication     Allow run the same test several times.
+                                     Works only with custom user text playlist.
+                                     Test results table can be broken. (experimental)
+        --manual                     Run AutoHCK in manual mode
     -h, --help                       Show this message
 Usage: auto_hck.rb install [install options]
 
+        --debug                      Enable debug mode
     -p, --platform <platform_name>   Install VM for specified platform
     -f, --force                      Install all VM, replace studio if exist
+        --skip_client                Skip client images installation
+    -d, --drivers <drivers_list>     List of driver attach in install
+        --driver-path <driver_path>  Path to the location of the driver wanted to be installed
     -h, --help                       Show this message
 ```
 
@@ -47,6 +73,15 @@ Use `bin/ns` to run commands in a network namespace configured for VMs. PhysHCK,
 ### Dump mode
 
 In dump mode, AutoHCK generates bash script files for each VM with all preparation steps. You can edit these files, update the QEMU command line, and then run it.
+
+### Manual mode
+
+In manual mode, AutoHCK performs the following steps:
+   - Run VMs
+   - Configure HLK environment (if driver binary present)
+   - Run selected tests (if driver binary present)
+   - Stop automatic test runs and start waiting for a manual exit
+   - Stop VMs and save all run logs
 
 ### Examples
 
