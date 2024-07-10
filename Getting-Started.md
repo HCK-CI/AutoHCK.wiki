@@ -29,7 +29,7 @@ There are two way to configure AutoHCK:
      * `config.json` is the general configuration file which holds the paths to the dependencies stated above.
      * `lib/engines/hcktest/hcktest.json` is the specific configuration file for the test engine.
      * `lib/engines/hcktest/platforms/<platform>.json` are set of file with operations systems images configuration.
-     * `drivers.json` list of drivers information for testing.
+     * `lib/engines/hcktest/drivers/<driver>.json` are set of file of drivers information for testing.
      * `lib/engines/hckinstall/iso.json` list of ISO with information for unattended VM installation.
      * `lib/engines/hckinstall/hckinstall.json` is the specific configuration file for the install engine.
      * `lib/engines/hckinstall/kit.json` list of HCK/HLK kits.
