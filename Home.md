@@ -68,8 +68,6 @@ Usage: auto_hck.rb install [install options]
     -h, --help                       Show this message
 ```
 
-Use `bin/ns` to run commands in a network namespace configured for VMs. PhysHCK, which uses physical machines instead, should be executed _without_ `bin/ns` so that it can access to external machines.
-
 ### Dump mode
 
 In dump mode, AutoHCK generates bash script files for each VM with all preparation steps. You can edit these files, update the QEMU command line, and then run it.
@@ -86,13 +84,13 @@ In manual mode, AutoHCK performs the following steps:
 ### Examples
 
 ```
-bin/ns bin/auto_hck test --drivers Balloon --platform Win10x86 --driver-path /home/hck-ci/balloon/win10/x86
-bin/ns bin/auto_hck test --drivers NetKVM --platform Win10x64 --driver-path /home/hck-ci/workspace --diff /path/to/diff.txt
-bin/ns bin/auto_hck test --drivers viostor --platform Win10x64 --driver-path /home/hck-ci/viostor --diff /path/to/diff.txt -c ec3da560827922e5a82486cf19cd9c27e95455a9
-bin/ns bin/auto_hck test --svvp --platform Win10x64 --driver-path /home/hck-ci/virtio-drv
-bin/ns bin/auto_hck test -d NetKVM -p Win10x64 --driver-path /home/hck-ci/virtio-drv --manual
-bin/ns bin/auto_hck test -d NetKVM -p Win10x64 --manual
-bin/ns bin/auto_hck install -p Win2019x64 --force
+bin/auto_hck test --drivers Balloon --platform Win10x86 --driver-path /home/hck-ci/balloon/win10/x86
+bin/auto_hck test --drivers NetKVM --platform Win10x64 --driver-path /home/hck-ci/workspace --diff /path/to/diff.txt
+bin/auto_hck test --drivers viostor --platform Win10x64 --driver-path /home/hck-ci/viostor --diff /path/to/diff.txt -c ec3da560827922e5a82486cf19cd9c27e95455a9
+bin/auto_hck test --svvp --platform Win10x64 --driver-path /home/hck-ci/virtio-drv
+bin/auto_hck test -d NetKVM -p Win10x64 --driver-path /home/hck-ci/virtio-drv --manual
+bin/auto_hck test -d NetKVM -p Win10x64 --manual
+bin/auto_hck install -p Win2019x64 --force
 ```
 
 ### Workspace
