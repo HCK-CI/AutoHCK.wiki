@@ -121,3 +121,4 @@ This script deletes logs and snapshots from HCK runs that are more than 1 month 
 * **Bishara AbuHattoum** - *Development* - [Daynix Computing LTD](https://github.com/Daynix)
 * **Basil Salman** - *Development* - [Daynix Computing LTD](https://github.com/Daynix)
 * **Kostiantyn Kostiuk** - *Development* - [Daynix Computing LTD](https://github.com/Daynix)
+* **Vitalii Chulak** - *Development* - [Daynix Computing LTD](https://github.com/Daynix)
